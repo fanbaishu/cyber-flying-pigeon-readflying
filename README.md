@@ -82,4 +82,9 @@ curl -s https://你的域名/cron.php > /dev/null
 
 ## License
 
+「🤝 二次开发提示 & 联系作者」：
+联系方式：
+🐦 Twitter/X：@klkwruirui
+💬 微信：fbs0709
+
 [MIT](./LICENSE)
