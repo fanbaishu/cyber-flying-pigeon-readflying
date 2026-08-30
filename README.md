@@ -1,0 +1,85 @@
+# 已读在飞 ReadFlying
+
+> 一个基于"信使动物"的慢递信件微信小程序。写一封信寄给远方的朋友，选择信鸽 / 游隼 / 猫头鹰 / 乌龟作为信使，按其真实速度飞行，体验"跨越城市、慢慢抵达"的浪漫。
+
+- 信鸽：稳，0.5% 迷路率
+- 游隼：快，2% 迷路率（迷路可看广告召回）
+- 猫头鹰：夜行，0.8% 迷路率
+- 乌龟：慢，但必达
+
+## 技术栈
+
+| 层 | 技术 |
+|---|---|
+| 前端 | uni-app (Vue 3) + HBuilderX 编译到微信小程序 |
+| 后端 | 纯 PHP，JSON 文件存储（`data/*.json`，无数据库） |
+| 推送 | 微信订阅消息（寄出确认 / 送达通知） |
+| 广告 | 微信激励视频（信使迷路后看广告召回） |
+
+## 目录结构
+
+```
+ReadFlying/
+├── pages/              # 前端页面（index 发信 / status 状态 / mailbox 信箱 / codex 图鉴）
+├── utils/              # 城市数据、距离/时长计算、信使图鉴
+├── static/             # 地图标记等图片资源
+├── server/             # 后端 PHP（见下）
+├── manifest.json       # uni-app 配置（含 AppID）
+└── ...
+```
+
+```
+server/
+├── api_login.php       # 登录 / 生成 6 位信箱号
+├── api_send.php        # 发信 + 推送寄出确认
+├── api_get.php         # 查询信件实时状态
+├── api_revive.php      # 看广告召回迷路信使
+├── api_mailbox.php     # 收件箱 / 发件箱
+├── api_wxacode.php     # 生成分享海报小程序码
+├── cron.php            # 每分钟计划任务：判定到达 / 迷路 / 送达 + 推送
+├── config.php          # ⚠️ 敏感配置（AppSecret 等），勿提交
+├── config.example.php  # 配置模板，复制为 config.php 后填写
+└── data/               # ⚠️ 运行时数据（用户信件 / openid），勿提交
+```
+
+## 部署
+
+### 1. 后端（PHP 环境）
+
+```bash
+# 上传 server/ 下除 config.php / data/ 外的所有文件到网站根
+# 复制配置模板并填写
+cp server/config.example.php server/config.php
+# 编辑 config.php 填入你的 AppID / AppSecret / 模板 ID
+
+# 创建数据目录并赋予 web 进程写权限（www 用户）
+mkdir server/data && chmod 755 server/data
+```
+
+宝塔「计划任务」添加每分钟执行的 Shell，访问 `cron.php`：
+```bash
+curl -s https://你的域名/cron.php > /dev/null
+```
+
+### 2. 前端（uni-app）
+
+- HBuilderX 打开项目 → 运行/发行到微信小程序
+- `manifest.json` 里的 `mp-weixin.appid` 改成你自己的
+- 微信公众平台 → 开发设置 → 服务器域名 → request 合法域名添加你的后端域名（必须 https）
+
+### 3. 订阅消息（可选）
+
+公众平台 → 订阅消息 → 公共模板库申请：
+- 「回信信件已寄出提醒」
+- 「信件已读提醒」
+取得模板 ID 后填入 `config.php` 的 `TPL_SEND` / `TPL_DELIVER`。
+
+## ⚠️ 开源须知
+
+- **不要提交 `server/config.php`**（含 AppSecret）和 `server/data/`（用户隐私数据）——二者已被 `.gitignore` 排除。
+- 克隆本项目后需自行准备微信小程序 AppID 与后端域名，默认指向本项目作者的演示服务器 `ydzf.fbswlkj.com`，自行部署请替换 `pages/` 与 `utils/` 中的域名。
+- `manifest.json` 中的 AppID 为作者所有，请替换为你自己的。
+
+## License
+
+[MIT](./LICENSE)

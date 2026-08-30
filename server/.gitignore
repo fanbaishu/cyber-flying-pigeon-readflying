@@ -1,0 +1,5 @@
+# 敏感配置（含 AppSecret），勿提交
+config.php
+
+# 运行时数据，勿提交
+data/

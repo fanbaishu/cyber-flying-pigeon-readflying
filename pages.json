@@ -1,0 +1,41 @@
+{
+	"pages": [
+		{
+			"path": "pages/index/index",
+			"style": {
+				"navigationBarTitleText": "已读在飞"
+			}
+		},
+		{
+			"path": "pages/status/status",
+			"style": {
+				"navigationBarTitleText": "飞行状态"
+			}
+		},
+		{
+			"path": "pages/mailbox/mailbox",
+			"style": {
+				"navigationBarTitleText": "我的信箱",
+				"navigationBarBackgroundColor": "#3a7bd5",
+				"navigationBarTextStyle": "white",
+				"enablePullDownRefresh": true,
+				"backgroundColor": "#f0f4f8"
+			}
+		},
+		{
+			"path": "pages/codex/codex",
+			"style": {
+				"navigationBarTitleText": "信使图鉴",
+				"navigationBarBackgroundColor": "#3a7bd5",
+				"navigationBarTextStyle": "white",
+				"backgroundColor": "#f0f4f8"
+			}
+		}
+	],
+	"globalStyle": {
+		"navigationBarTextStyle": "black",
+		"navigationBarTitleText": "已读在飞",
+		"navigationBarBackgroundColor": "#F8F8F8",
+		"backgroundColor": "#F8F8F8"
+	}
+}

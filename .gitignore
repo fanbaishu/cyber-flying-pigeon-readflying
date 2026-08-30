@@ -1,0 +1,18 @@
+unpackage/
+.DS_Store
+.hbuilderx/
+
+# 工作记忆（含项目笔记/调试记录，勿提交）
+.workbuddy/
+
+# 依赖与日志
+node_modules/
+*.log
+
+# 后端敏感配置与运行时数据（双保险，server/.gitignore 已覆盖）
+server/config.php
+server/data/
+
+# 服务器环境专用文件（宝塔 open_basedir 限制、SSL 验证挑战），勿提交
+server/.user.ini
+server/.well-known/
