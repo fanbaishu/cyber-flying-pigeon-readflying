@@ -29,7 +29,7 @@
 
 ### 飞行状态
 
-| 信鸽飞行中 | 乌龟飞行中 |
+| 乌龟飞行中 | 信鸽飞行中 |
 | :---: | :---: |
 | ![](./docs/screenshots/07-flying-pigeon.png) | ![](./docs/screenshots/09-flying-turtle.png) |
 | 倒计时 `HH:MM:SS` 实时更新 | 慢速但必达的飞行体验 |
