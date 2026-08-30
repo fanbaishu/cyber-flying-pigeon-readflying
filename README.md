@@ -1,4 +1,4 @@
-# 已读在飞 ReadFlying
+# 赛博飞鸽 · 已读在飞（ReadFlying）
 
 > 一个基于"信使动物"的慢递信件微信小程序。写一封信寄给远方的朋友，选择信鸽 / 游隼 / 猫头鹰 / 乌龟作为信使，按其真实速度飞行，体验"跨越城市、慢慢抵达"的浪漫。
 
@@ -79,6 +79,18 @@ curl -s https://你的域名/cron.php > /dev/null
 - **不要提交 `server/config.php`**（含 AppSecret）和 `server/data/`（用户隐私数据）——二者已被 `.gitignore` 排除。
 - 克隆本项目后需自行准备微信小程序 AppID 与后端域名，默认指向本项目作者的演示服务器 `ydzf.fbswlkj.com`，自行部署请替换 `pages/` 与 `utils/` 中的域名。
 - `manifest.json` 中的 AppID 为作者所有，请替换为你自己的。
+
+## 🤝 二次开发提示 & 联系作者
+
+**广告位替换（重要）**：本项目激励视频广告位 `adunit-fabe79a524528e60` 绑定**原作者本人**的微信流量主账号，fork 自用时请在 `pages/status/status.vue` 中的 `AD_UNIT_ID` 常量替换为**你自己的**微信流量主广告位，否则广告将无法展示、也不会产生你的收益。广告收益与作者无关，互不干涉。
+
+**后端密钥**：请复制 `server/config.example.php` 为 `server/config.php` 并填入你自己的 AppID / AppSecret / 订阅消息模板 ID。
+
+**联系作者**：
+- 🐦 Twitter / X：[@klkwruirui](https://x.com/klkwruirui)
+- 💬 微信：fbs0709
+
+欢迎 fork、提 issue、提交 PR，一起把这只赛博飞鸽养得更可爱。
 
 ## License
 
