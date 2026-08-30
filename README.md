@@ -92,6 +92,13 @@ curl -s https://你的域名/cron.php > /dev/null
 
 欢迎 fork、提 issue、提交 PR，一起把这只赛博飞鸽养得更可爱。
 
+## 📚 项目文档
+
+- [参与贡献](./CONTRIBUTING.md)
+- [贡献者公约](./CODE_OF_CONDUCT.md)
+- [安全政策](./SECURITY.md)
+- [更新日志](./CHANGELOG.md)
+
 ## License
 
 「🤝 二次开发提示 & 联系作者」：
