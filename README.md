@@ -1,11 +1,38 @@
 # 赛博飞鸽 · 已读在飞（ReadFlying）
 
-> 一个基于"信使动物"的慢递信件微信小程序。写一封信寄给远方的朋友，选择信鸽 / 游隼 / 猫头鹰 / 乌龟作为信使，按其真实速度飞行，体验"跨越城市、慢慢抵达"的浪漫。
+> 一个基于「信使动物」的慢递信件微信小程序。写一封信寄给远方的朋友，选择信鸽 / 游隼 / 猫头鹰 / 乌龟作为信使，按其真实速度飞行，体验「跨越城市、慢慢抵达」的浪漫。
 
-- 信鸽：稳，0.5% 迷路率
-- 游隼：快，2% 迷路率（迷路可看广告召回）
-- 猫头鹰：夜行，0.8% 迷路率
-- 乌龟：慢，但必达
+- 🕊️ **信鸽**：隐喻的信使，0.5% 迷路率
+- 🦅 **游隼**：最快的信使，2% 迷路率（迷路可看广告召回）
+- 🦉 **猫头鹰**：夜行的信使，0.8% 迷路率
+- 🐢 **乌龟**：最慢但必达的信使
+
+## 📸 截图预览
+
+### 直接体验
+
+> 微信扫一扫，即刻体验「已读在飞」小程序：
+
+![小程序码](./docs/screenshots/01-miniprogram-qrcode.jpg)
+
+### 主要页面
+
+| 信使图鉴 | 发件箱 | 收件箱 |
+| :---: | :---: | :---: |
+| ![](./docs/screenshots/02-codex.png) | ![](./docs/screenshots/03-outbox.png) | ![](./docs/screenshots/04-inbox.png) |
+| 四只信使等待寄出解锁 | 寄出的信 + 送达 / 失联状态 | 空收件箱提示寄信给朋友 |
+
+| 分享信箱号 | 写信页 | 选择护送信使 |
+| :---: | :---: | :---: |
+| ![](./docs/screenshots/05-share-poster.png) | ![](./docs/screenshots/06-write-letter.png) | ![](./docs/screenshots/08-choose-messenger.png) |
+| 一键生成专属分享海报 | 规划航线 + 写正文 + 6 位信箱号 | iPhone 预览的护送信使选择 |
+
+### 飞行状态
+
+| 信鸽飞行中 | 乌龟飞行中 |
+| :---: | :---: |
+| ![](./docs/screenshots/07-flying-pigeon.png) | ![](./docs/screenshots/09-flying-turtle.png) |
+| 倒计时 `HH:MM:SS` 实时更新 | 慢速但必达的飞行体验 |
 
 ## 技术栈
 
@@ -23,6 +50,7 @@ ReadFlying/
 ├── pages/              # 前端页面（index 发信 / status 状态 / mailbox 信箱 / codex 图鉴）
 ├── utils/              # 城市数据、距离/时长计算、信使图鉴
 ├── static/             # 地图标记等图片资源
+├── docs/screenshots/   # README 引用到的产品截图
 ├── server/             # 后端 PHP（见下）
 ├── manifest.json       # uni-app 配置（含 AppID）
 └── ...
@@ -63,7 +91,7 @@ curl -s https://你的域名/cron.php > /dev/null
 
 ### 2. 前端（uni-app）
 
-- HBuilderX 打开项目 → 运行/发行到微信小程序
+- HBuilderX 打开项目 → 运行 / 发行到微信小程序
 - `manifest.json` 里的 `mp-weixin.appid` 改成你自己的
 - 微信公众平台 → 开发设置 → 服务器域名 → request 合法域名添加你的后端域名（必须 https）
 
@@ -92,6 +120,12 @@ curl -s https://你的域名/cron.php > /dev/null
 
 欢迎 fork、提 issue、提交 PR，一起把这只赛博飞鸽养得更可爱。
 
+## 🙏 灵感来源
+
+本项目灵感来自一个海外的「赛博飞鸽 / 慢递信件」类项目。该原项目并未开源，作者出于喜爱，基于自己的理解与审美**独立手写实现了这份开源版本**，并在其上做了本土化与功能扩展（中文信箱号 + 微信生态 + 订阅消息 + 激励视频广告）。
+
+若本项目无意中涉及原作的权益，请联系作者处理。
+
 ## 📚 项目文档
 
 - [参与贡献](./CONTRIBUTING.md)
@@ -100,10 +134,5 @@ curl -s https://你的域名/cron.php > /dev/null
 - [更新日志](./CHANGELOG.md)
 
 ## License
-
-「🤝 二次开发提示 & 联系作者」：
-联系方式：
-🐦 Twitter/X：@klkwruirui
-💬 微信：fbs0709
 
 [MIT](./LICENSE)
